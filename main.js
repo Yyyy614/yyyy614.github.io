@@ -156,5 +156,12 @@ dialog.addEventListener('close',()=>{
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape')showNav(false);film?.keys(e)});
 translate();
-if(getProject()>=0)scrollToEl($('#apps'));
+function openProjectLink(){
+ const key=getProject();
+ if(key<0)return;
+ if(key!==focus){category=0;focus=key;index()}
+ scrollToEl($('#apps'));
+}
+window.addEventListener('hashchange',openProjectLink);
+openProjectLink();
 })();
