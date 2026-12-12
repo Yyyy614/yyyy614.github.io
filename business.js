@@ -13,11 +13,15 @@
   const btn = (id, text, cl='') => '<button type="button" class="'+cl+'" data-act="'+id+'">'+text+'</button>';
   const money = n => '¥'+n.toLocaleString('en-US');
   function sales(el,T){
-    const replies=[
+    const pricing=document.body.dataset.job==='product';
+    const replies=pricing?[
+      [T('核对需求','Confirm scope'),T('我先记录 50 个席位的需求，请问计划按年采购吗？折扣由销售确认后回复。','I have noted 50 seats. Would you like annual billing? Sales will confirm the discount.')],
+      [T('转交销售','Refer to sales'),T('特殊报价需要单独确认，我请负责报价的同事接手。','A custom quote requires separate approval. I will bring in our sales contact.')]
+    ]:[
       [T('确认需求','Qualify'), T('没问题。大概几位参加？你们更想看团队协作，还是客户跟进？','Of course. How many people will join? Should we focus on teamwork or lead follow-up?')],
       [T('约时间','Schedule'),T('周四 15:00 方便吗？我可以留出 30 分钟，带大家走一遍销售工作台。','Would 3 pm on Thursday work? I can set aside 30 minutes to show you the sales workspace.')]
     ];
-    const opener=T('我们想约个产品演示，周四下午可以吗？','Could we book a product demo on Thursday afternoon?');
+    const opener=pricing?T('我们一次买 50 个席位，今天能确认打八折吗？','Can you confirm a 20% discount today if we buy 50 seats?'):T('我们想约个产品演示，周四下午可以吗？','Could we book a product demo on Thursday afternoon?');
     const modes=[T('AI 协作','AI assist'),T('人工接管','Manual')];
     el.innerHTML=`
       <div class="biz-bar"><b>${icon('hi')}${T('小予','Yu')}</b>
@@ -26,7 +30,7 @@
         <div class="biz-chat" role="log" aria-label="${T('会话','Conversation')}"></div>
         <section class="biz-panel">
           <div class="biz-flex"><b class="biz-mode"></b>${btn('reset',icon('reset'),'biz-reset')}</div>
-          <div class="biz-assist"><div class="biz-tag">${T('意图','Intent')}<strong>${T('预约产品演示','Book a demo')}</strong></div>
+          <div class="biz-assist"><div class="biz-tag">${T('意图','Intent')}<strong>${pricing?T('特殊报价 · 待确认','Custom price · Pending'):T('预约产品演示','Book a demo')}</strong></div>
           <div class="biz-options">${replies.map((r,i)=>btn('q'+i,r[0])).join('')}</div></div>
           <textarea maxlength="360" aria-label="${T('回复','Reply')}" placeholder="${T('输入回复…','Write a reply…')}"></textarea>
           ${btn('send',icon('send')+T('发送回复','Send reply'),'biz-primary')}

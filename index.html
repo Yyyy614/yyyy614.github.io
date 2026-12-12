@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f2f2ee">
-<title>Yyyy614 — AI 应用开发与视觉设计</title>
-<meta name="description" content="Yyyy614 的个人作品集。体验销售智脑、同舟 Agent、Pix Studio 和 AI 教育应用，浏览原创分镜、概念设计与短片。">
-<meta property="og:title" content="Yyyy614 — AI Builder & Visual Designer">
-<meta property="og:description" content="从企业智能体到电影分镜。九个交互案例，两部短片，一本可以打开的分镜册。">
-<meta property="og:image" content="https://yyyy614.github.io/media/share.jpg">
-<meta name="twitter:card" content="summary_large_image">
+<title>Yyyy614 — 企业 AI 应用交付 / FDE · 杭州</title>
+<meta name="description" content="企业 AI 应用交付与解决方案。查看企微销售助手的计数修复、Windows 客户端升级、CRM 重试和同舟 Agent 的测试记录。">
+<meta property="og:title" content="Yyyy614 — 企业 AI 应用交付 / FDE">
+<meta property="og:description" content="销售智脑为什么数错了客户？用模拟数据复现问题，再看我怎样修复和验收。">
+<meta property="og:image" content="https://yyyy614.github.io/media/share-index.jpg">
 <link rel="canonical" href="https://yyyy614.github.io/">
+<meta property="og:url" content="https://yyyy614.github.io/">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="media/muse.webp" as="image" fetchpriority="high">
 <link rel="stylesheet" href="style.css?v=614-3">
@@ -20,6 +21,7 @@
 <link rel="stylesheet" href="education.css?v=614-3">
 <link rel="stylesheet" href="studio.css?v=614-3">
 <link rel="stylesheet" href="workflow.css?v=614-3">
+<link rel="stylesheet" href="delivery.css">
 </head>
 <body>
 <svg class="symbols" aria-hidden="true">
@@ -38,7 +40,7 @@
  <a href="#home" class="wordmark"><svg><use href="#logo"/></svg>Yyyy614</a>
  <nav id="nav" aria-label="导航">
   <a href="#home" data-en="Home" aria-current="page">首页</a>
-  <a href="#apps" data-en="AI Apps">AI 应用</a>
+  <a href="#apps" data-en="Cases">交付案例</a>
   <a href="#design" data-en="AI Design">AI 设计</a>
   <a href="#about" data-en="About">关于我</a>
  </nav>
@@ -60,12 +62,12 @@
    <canvas id="type-field"></canvas>
   </div>
   <div class="copy">
-   <div class="issue micro"><i></i> PORTFOLIO <em></em> 2026</div>
-   <h1 id="big" aria-label="AI Builder"><span>AI<span class="world"><canvas id="ball"></canvas></span></span><span>BUILDER<span class="stop"></span></span></h1>
-   <p data-en="I’m Yyyy614. I build AI tools and design visuals.">我是 Yyyy614，专注于 AI 应用开发与视觉设计。</p>
+   <div class="issue micro"><i></i><span data-en="Seeking roles in Hangzhou">求职意向 · 杭州</span><em></em> 2026</div>
+   <h1 id="big" aria-label="AI Delivery"><span>AI<span class="world"><canvas id="ball"></canvas></span></span><span id="role-word">DELIVERY<span class="stop"></span></span></h1>
+   <p><b id="role-line"></b><span id="role-text"></span></p>
    <div class="entry">
-    <a class="blackbtn" href="#apps"><span data-en="Explore work">探索作品</span><svg class="ic"><use href="#arrow"/></svg></a>
-    <button class="showfilm" data-film="reel"><span class="trailer feature"><video src="assets/reel-loop.mp4" poster="assets/reel.jpg" muted playsinline loop preload="none" aria-hidden="true"></video><svg class="ic"><use href="#play"/></svg></span><span><strong data-en="Showreel">作品短片</strong><small class="micro">00:24</small></span></button>
+    <a class="blackbtn" id="first-case" href="#work-sales"><span></span><svg class="ic"><use href="#arrow"/></svg></a>
+    <a class="one-page" target="_blank" href="Yyyy614-FDE.pdf" rel="noopener"><span data-en="Project CV">项目简历</span><small>PDF</small><svg class="ic"><use href="#north"/></svg></a>
    </div>
   </div>
   <div class="lower">
@@ -81,9 +83,9 @@
 </section>
 <section id="apps" class="paper">
  <div class="headline">
-  <div class="lead"><div class="mark micro">01 / APPLIED AI</div><h2 data-en="AI Apps">AI 应用</h2></div>
+  <div class="lead"><div class="mark micro">01 / APPLIED AI</div><h2 data-en="Case studies">交付案例</h2></div>
   <div class="switch" role="group" aria-label="应用分类">
-   <button data-en="All" aria-pressed="true">全部</button><button data-en="Business" aria-pressed="false">企业业务</button><button data-en="Creative" aria-pressed="false">创意工具</button><button data-en="Learning" aria-pressed="false">教育学习</button>
+   <button data-en="Selected" aria-pressed="true">精选</button><button data-en="Business" aria-pressed="false">企业业务</button><button data-en="Creative" aria-pressed="false">创意工具</button><button data-en="Learning" aria-pressed="false">教育学习</button><button data-en="All" aria-pressed="false">全部</button>
   </div>
  </div>
  <div class="workbench">
@@ -92,6 +94,7 @@
  </div>
 </section>
 <section id="design" class="paper dark">
+ <button class="showfilm" data-film="reel"><span class="trailer feature"><video src="assets/reel-loop.mp4" poster="assets/reel.jpg" muted playsinline loop preload="none" aria-hidden="true"></video><svg class="ic"><use href="#play"/></svg></span><span><strong data-en="Showreel">作品短片</strong><small class="micro">00:24</small></span></button>
  <div class="headline">
   <div class="lead"><div class="mark micro">02 / VISUAL DESIGN</div><h2 data-en="AI Design">AI 设计</h2></div>
   <div class="switch"><button data-en="Storyboards" aria-pressed="true">分镜手册</button><button data-en="Moving image" aria-pressed="false">动态影像</button><button data-en="Cover art" aria-pressed="false">封面实验</button></div>
@@ -103,13 +106,17 @@
  <div class="profile">
   <div class="about-text">
    <h2 data-en="I’m Yyyy614.">我是 Yyyy614。</h2>
-   <p data-en="I build AI applications and design moving images. In the sales workspace, I care about the moment an agent hands a conversation back to a person. In a storyboard, I care about the moment a character steps into the next shot.">我做企业 AI 应用，也做影像设计。在销售工作台里，我关心的是 AI 该在哪句话之后把对话交还给人。在分镜里，我关心的是同一个角色走进下一个镜头时，观众还能不能一眼认出他。</p>
-   <a class="blackbtn" href="https://github.com/Yyyy614" rel="me noopener" target="_blank">GitHub · Yyyy614 <svg class="ic"><use href="#north"/></svg></a>
+   <p data-en="I build AI tools for sales and operations. I flag conflicting quotes and missing terms, confirm them with the team, then turn the decisions into configuration and test cases. I have tried this process with two simulated businesses.">我做销售和运营团队用的 AI 工具。接入新业务时，我会先把互相矛盾的报价、缺失的条款挑出来，和业务负责人逐项确认，再把规则写进配置和测试用例。这套接入流程用两类模拟业务资料走过一遍。</p>
+   <p class="skills-list">Python / FastAPI · TypeScript / React · RAG · Windows · Linux</p>
+   <div class="bio-links"><a class="blackbtn" href="https://github.com/Yyyy614" rel="me noopener" target="_blank">GitHub · Yyyy614 <svg class="ic"><use href="#north"/></svg></a><a class="one-page" target="_blank" href="Yyyy614-FDE.pdf" rel="noopener"><span data-en="Project CV">项目简历</span><small>PDF</small><svg class="ic"><use href="#north"/></svg></a></div>
+   <p class="reply" data-en="Please reply through the channel where you received my application.">如需面谈，欢迎通过收到这份作品集的投递渠道联系我。</p>
   </div>
   <div class="bio-symbol" aria-hidden="true">614</div>
  </div>
+ <div class="editions role-links"><span class="micro" data-en="Focus">项目方向</span><a href="index.html" aria-current="page" data-en="AI Delivery">AI 交付</a><a href="product.html" data-en="Product">AI 产品</a><a href="agent.html" data-en="Agent Engineering">Agent 工程</a></div>
  <div class="editions">
   <span class="micro" data-en="Earlier editions">往期作品集</span>
+  <a href="builder.html">AI BUILDER <svg class="ic"><use href="#north"/></svg></a>
   <a href="tidal/index.html" id="sea">TIDAL <svg class="ic"><use href="#north"/></svg></a>
   <a href="https://yyyy614.github.io/red-shift/" class="red">RED SHIFT <svg class="ic"><use href="#north"/></svg></a>
  </div>
@@ -121,7 +128,9 @@
 <img src="assets/tidal-strip.jpg" alt="" id="tidal-strip" hidden>
 <img src="assets/strip.jpg" alt="" id="film-strip" hidden>
 <script src="data.js?v=614-3"></script>
-<script src="business.js?v=614-3"></script>
+<script src="reconcile.js"></script>
+<script src="delivery.js"></script>
+<script src="business.js?v=614-4"></script>
 <script src="education.js?v=614-3"></script>
 <script src="studio.js?v=614-3"></script>
 <script src="workflow.js?v=614-3"></script>
@@ -129,6 +138,6 @@
 <script src="cinema.js?v=614-3"></script>
 <script src="planes.js?v=614-3"></script>
 <script src="cover.js?v=614-3"></script>
-<script src="main.js?v=614-3"></script>
+<script src="career-main.js?v=614-4"></script>
 </body>
 </html>

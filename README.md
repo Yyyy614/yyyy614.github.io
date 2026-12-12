@@ -1,25 +1,33 @@
-# Yyyy614 · AI Builder
+# Yyyy614 · 杭州企业 AI 求职作品集
 
-[打开作品集](https://yyyy614.github.io/) · [English](https://yyyy614.github.io/?lang=en) · [交互应用](https://yyyy614.github.io/#apps) · [分镜手册](https://yyyy614.github.io/#design)
+[交付与解决方案](https://yyyy614.github.io/) · [产品经理](https://yyyy614.github.io/product.html) · [Agent 工程](https://yyyy614.github.io/agent.html) · [视觉作品集](https://yyyy614.github.io/builder.html)
 
-![Yyyy614 作品集](media/share.jpg)
+各版本共用九个案例、视觉作品和影片，首屏、精选顺序、讲述重点及简历按投递方向分别设置。
 
-## 作品导览
+| 方向 | 入口 | 对应项目简历 |
+| --- | --- | --- |
+| 企业 AI 应用交付、FDE、解决方案 | [查看计数修复](https://yyyy614.github.io/#work-sales) | [交付版](Yyyy614-FDE.pdf) |
+| AI 产品经理、AI 交付产品经理 | [体验人工接管](https://yyyy614.github.io/product.html#work-sales) | [产品版](Yyyy614-Product.pdf) |
+| AI 应用开发、Agent 工程 | [体验任务交接](https://yyyy614.github.io/agent.html#work-tongzhou) | [工程版](Yyyy614-Agent.pdf) |
 
-- **封面**　左右键、滑动或箭头可以切换风镜、夜行与液态花。字符模式使用 Y、6、1、4 等字符重新绘制主视觉。声波按钮开启合成声音。
-- **AI 应用**　9 个案例可按企业业务、创意工具和教育学习筛选。销售、交接、工位、对账、审片、学习等互动均为前端重制演示，使用虚构或固定的示例数据，不连接实际业务系统。
-- **AI 设计**　8 张设计板组成 6 组作品。切换人物设定和分镜，点击图像放大查看。在动态影像中观看《潮汐》《赤移》，或进入 [SIGNAL / 614](https://yyyy614.github.io/signal/)。
-- **作品短片**　首页播放 24 秒个人混剪。播放时使用空格暂停或继续，左右方向键前后跳转，M 静音，F 全屏。
+![应用交付版](media/share-index.jpg)
 
-[同舟 Agent 框架](https://github.com/Yyyy614/tongzhou-agent-framework) 和 [AI 信息助手](https://github.com/Yyyy614/ai-info-assistant) 的实现可在各自的公开仓库查看。
+## 交付案例
 
-## 修改和运行
+- 销售智脑的计数复现与公司业务中台的回款核对使用虚构数据，说明样本、权限和去重规则。数字仅用于展示交互。
+- [同舟 0.8 公开测试记录](https://github.com/Yyyy614/tongzhou-agent-framework/blob/b21d5a3ccac0b35db4eb7b361c773c722d3a1b04/docs/V08_DELIVERY.md#L27-L39) 对应 Windows 预览版本机验证。
+- 短片入口在 AI 设计区。站点无需安装运行依赖。外部仓库、线上版和 PDF 中的链接需要网络。
 
-直接在浏览器打开 index.html 即可。也可以在本目录运行 `python -m http.server 8080 --bind 127.0.0.1`，访问 http://127.0.0.1:8080/ 。无需安装前端依赖。GitHub Pages 从 main 分支根目录发布。
+## 维护
+
+求职版从 career-main.js 加载交互。builder.html 保留原版封面和 main.js，四个入口共用字体、图像和影片。
+
+- 交付、产品和工程版分别以 index.html、product.html、agent.html 为入口。修改共享布局时同步三个文件，保留各自的分享标题和封面。
+- 各方向的首屏文案、项目顺序、验收信息和计数演示在 delivery.js 中。回款核对在 reconcile.js 中，求职版样式在 delivery.css 中。
 
 | 想要更新 | 编辑位置 |
 | --- | --- |
-| 项目资料、案例说明和画册顺序 | [data.js](data.js)，每段文字按中文、英文排列 |
+| 基础项目资料和画册顺序 | [data.js](data.js)，每段文字按中文、英文排列 |
 | 作品图 | media 目录。画册 frames 填文件名，不含 .webp |
 | 销售、工位、财务 | business.js 与 business.css |
 | 同舟、RPA 流程 | workflow.js 与 workflow.css |
