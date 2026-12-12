@@ -1,45 +1,33 @@
-# Yyyy614 · AI 应用与视觉设计
+# Yyyy614 · AI Builder
 
-[进入作品集](https://yyyy614.github.io/) · [English](https://yyyy614.github.io/?lang=en) · [SIGNAL / 614](https://yyyy614.github.io/signal/) · [《赤移》独立站](https://yyyy614.github.io/red-shift/)
+[打开作品集](https://yyyy614.github.io/) · [English](https://yyyy614.github.io/?lang=en) · [交互应用](https://yyyy614.github.io/#apps) · [分镜手册](https://yyyy614.github.io/#design)
 
-![Yyyy614 个人作品集](assets/share.jpg)
+![Yyyy614 作品集](media/share.jpg)
 
-## 体验
+## 作品导览
 
-- **三幕封面**　点击缩略图或按左右键切换鲸歌、花火与日蚀。点击右侧取景框查看原画。开启声音后，点按天空的不同位置可以演奏音符。
-- **应用**　[同舟](https://github.com/Yyyy614/tongzhou-agent-framework) 与 [AI 信息助手](https://github.com/Yyyy614/ai-info-assistant) 是两个独立的开源项目。网页内的分步演示使用预设示例，真实实现见各自仓库。
-- **潮汐**　28 秒原创短片，3D 粒子海、座头鲸、日环食和星图署名。播放时可点章节，按空格暂停，左右键前后跳转三秒。M 静音，F 切换全屏。
-- **SIGNAL / 614**　拖动改变视角，调旋钮控制波形与色彩，按相机导出静帧。支持 WebGL 与 Canvas 2D。
-- **赤移**　40 秒程序动画。另有 [完整网站与实验室源码](https://github.com/Yyyy614/red-shift)。
-- **关于**　移动指针扰动数字，点一下让 614 重新聚合。
+- **封面**　左右键、滑动或箭头可以切换风镜、夜行与液态花。字符模式使用 Y、6、1、4 等字符重新绘制主视觉。声波按钮开启合成声音。
+- **AI 应用**　9 个案例可按企业业务、创意工具和教育学习筛选。销售、交接、工位、对账、审片、学习等互动均为前端重制演示，使用虚构或固定的示例数据，不连接实际业务系统。
+- **AI 设计**　8 张设计板组成 6 组作品。切换人物设定和分镜，点击图像放大查看。在动态影像中观看《潮汐》《赤移》，或进入 [SIGNAL / 614](https://yyyy614.github.io/signal/)。
+- **作品短片**　首页播放 24 秒个人混剪。播放时使用空格暂停或继续，左右方向键前后跳转，M 静音，F 全屏。
 
-## 本地与部署
+[同舟 Agent 框架](https://github.com/Yyyy614/tongzhou-agent-framework) 和 [AI 信息助手](https://github.com/Yyyy614/ai-info-assistant) 的实现可在各自的公开仓库查看。
 
-下载解压后，直接用浏览器打开 `index.html`。不需要安装依赖、模型或 API 密钥。若希望使用本地服务器，在本目录运行以下命令并访问 [本机预览](http://127.0.0.1:8080/)。
+## 修改和运行
 
-```powershell
-python -m http.server 8080 --bind 127.0.0.1
-```
+直接在浏览器打开 index.html 即可。也可以在本目录运行 `python -m http.server 8080 --bind 127.0.0.1`，访问 http://127.0.0.1:8080/ 。无需安装前端依赖。GitHub Pages 从 main 分支根目录发布。
 
-在线版使用 GitHub Pages 的 main 分支根目录。推送到 main 后，Pages 自动更新。
+| 想要更新 | 编辑位置 |
+| --- | --- |
+| 项目资料、案例说明和画册顺序 | [data.js](data.js)，每段文字按中文、英文排列 |
+| 作品图 | media 目录。画册 frames 填文件名，不含 .webp |
+| 销售、工位、财务 | business.js 与 business.css |
+| 同舟、RPA 流程 | workflow.js 与 workflow.css |
+| 审片与教育 | studio、education 对应的 JS 和 CSS |
+| 影片与播放章节 | assets 与 cinema.js |
+| 首屏交互 | cover.js 与 planes.js |
 
-## 新增项目
+插入新的应用时，可以先复制相近案例的对象，替换文本和唯一 id，并在对应的工具脚本中添加它的交互。站点不向后台收集演示输入。场景英语在设备支持时调用本机英语语音。
 
-在 [projects.js](projects.js) 的 `apps` 数组中复制一项并修改。配图放在 `assets`，建议 3:2 横幅，主体居中。文本数组按中文、英文排列。没有交互示例时可省略 demo 和 steps。
-
-```js
-{
-  title: ['项目名', 'Project name'],
-  kind: ['项目分类', 'Category'],
-  image: 'assets/my-project.webp',
-  stack: ['Python', 'WebGPU'],
-  url: 'https://github.com/Yyyy614',
-  story: ['简要介绍项目解决的问题。', 'Explain the problem this solves.']
-}
-```
-
-新增概念图时，在 `art` 数组末尾追加 id、name 和 note，将同名 WebP 放进 `assets`。前三项同时用于封面，若替换封面，请保持文件名，更新对应的 `-sm.webp` 缩略图。导航与个人介绍在 `index.html`，英文翻译放在 data-en 属性中。
-
-## 创作与资源
-
-网站包含 ImageGen 辅助创作的概念图、原创程序动画、Web Audio 合成声景和本地字体。字体及对应 OFL 许可保存在 fonts 与 signal/fonts。站内无统计脚本或第三方资源请求，外部项目链接需要联网。
+往期版本保留在 [潮汐](https://yyyy614.github.io/tidal/) 和 [赤移](https://yyyy614.github.io/red-shift/)。
+三幅封面由 ImageGen 辅助创作。字体附有各自的 OFL 许可。

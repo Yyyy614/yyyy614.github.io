@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#020712">
+<title>Yyyy614 — AI 应用与视觉设计</title>
+<meta name="author" content="Yyyy614">
+<meta name="description" content="Yyyy614 个人作品集。探索同舟 Agent 框架、AI 信息助手、实时粒子海，以及原创短片《潮汐》和《赤移》。">
+<meta property="og:title" content="Yyyy614 — AI Developer & Visual Designer">
+<meta property="og:description" content="同舟、AI 信息助手、粒子海与短片《潮汐》。点击夜空，听见一段属于你的旋律。">
+<link rel="canonical" href="https://yyyy614.github.io/">
+<meta property="og:image" content="https://yyyy614.github.io/tidal/assets/share.jpg">
+<meta property="og:url" content="https://yyyy614.github.io/tidal/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="preload" href="assets/pelagos.webp" as="image" fetchpriority="high">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="cinema.css">
+<link rel="stylesheet" href="collection.css">
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="mark" viewBox="0 0 47 36"><path d="M1 1H13L18.5 12 10.5 19.1ZM32 1H46L23 22 19.5 35H8.5L12 21Z" fill="currentColor"/><circle cx="32.75" cy="30" r="5" fill="#ff6329"/></symbol>
+<symbol id="star" viewBox="0 0 50 50"><path d="M25 0v50M0 25h50M7.32 7.32l35.36 35.36M7.32 42.68 42.68 7.32" stroke-width="8" stroke="currentColor"/></symbol>
+<symbol id="git" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.55 11.55 0 0 0-3.65 22.52c.58.1.79-.25.79-.56l-.01-2.16c-3.21.7-3.89-1.37-3.89-1.37-.53-1.34-1.29-1.69-1.29-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.04 1.78 2.71 1.27 3.38.97.1-.75.4-1.26.74-1.55-2.56-.29-5.26-1.28-5.26-5.71 0-1.26.45-2.3 1.19-3.11-.12-.3-.51-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.06.74.81 1.19 1.85 1.19 3.11 0 4.45-2.71 5.41-5.28 5.7.42.36.78 1.06.78 2.14l-.02 3.18c0 .31.21.67.8.56A11.55 11.55 0 0 0 12 .7Z"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4.8a1 1 0 0 1 1.5-.88L21 11.1a1 1 0 0 1 0 1.8L7.5 20.1A1 1 0 0 1 6 19.2Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
+<symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></symbol>
+<symbol id="mouse" viewBox="0 0 24 32"><rect x="3" y="2" width="18" height="28" rx="9"/><path d="M12 8v5"/></symbol>
+</svg>
+<header id="header">
+ <a href="../index.html" class="logo" aria-label="Yyyy614"><svg aria-hidden="true"><use href="#mark"/></svg><span>Yyyy614</span></a>
+ <nav id="nav" aria-label="主导航" data-label="Navigation">
+  <a href="#home" data-en="Home" aria-current="location">首页</a>
+  <a href="#apps" data-en="AI Apps">AI 应用</a>
+  <a href="#design" data-en="AI Design">AI 设计</a>
+  <a href="#about" data-en="About">关于我</a>
+ </nav>
+ <div class="tools">
+  <button id="sound" aria-pressed="false" aria-label="开启声音"><span aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></button>
+  <button id="language" aria-label="Switch to English"><b>中</b><i>/</i><b>EN</b></button>
+  <a class="github" href="https://github.com/Yyyy614" rel="me noopener" target="_blank" aria-label="GitHub"><svg class="ic"><use href="#git"/></svg><span>GitHub</span><svg class="ic"><use href="#out"/></svg></a>
+  <button id="menu" aria-label="菜单" data-label="Menu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
+ </div>
+</header>
+<main>
+<section id="home" aria-labelledby="hero">
+ <div class="sky" aria-hidden="true">
+  <div class="plane">
+   <img class="here" src="assets/pelagos.webp" fetchpriority="high" alt="">
+   <img src="assets/bloom.webp" fetchpriority="low" alt="">
+   <img src="assets/eclipse.webp" fetchpriority="low" alt="">
+  </div>
+ </div>
+ <canvas id="sky" aria-hidden="true"></canvas>
+ <div class="intro">
+   <div class="pre mono"><i></i> AI DEVELOPER <span>×</span> VISUAL DESIGNER</div>
+   <h1 id="hero">Yyyy614<svg aria-hidden="true"><use href="#star"/></svg></h1>
+   <p data-en="I build AI tools and imagine new worlds.">用代码构建智能应用，用 AI 创造想象中的世界。</p>
+   <div class="actions">
+    <a href="#apps" class="pill"><span data-en="Explore work">探索作品</span><svg class="ic"><use href="#down"/></svg></a>
+    <button class="film" data-tidal><i><svg class="ic"><use href="#play"/></svg></i><span data-en="Play reel">播放短片</span><small class="mono">00:28</small></button>
+   </div>
+ </div>
+ <div class="rail">
+  <div class="panels" aria-label="选择场景" data-label="Choose a scene" role="group"></div>
+  <a class="scroll mono" href="#apps"><svg class="ic"><use href="#mouse"/></svg>SCROLL</a>
+  <div class="pager">
+    <span class="num mono" aria-live="polite"><b>01</b><i></i>03</span>
+    <button class="prev circle" aria-label="上一幕" data-label="Previous scene"><svg class="ic"><use href="#arrow"/></svg></button>
+    <button class="next circle" aria-label="下一幕" data-label="Next scene"><svg class="ic"><use href="#arrow"/></svg></button>
+  </div>
+ </div>
+ <button class="focus" aria-label="沉浸看图" data-label="Immersive view"><svg class="ic"><use href="#expand"/></svg></button>
+</section>
+<section class="section" id="apps">
+ <div class="section-head">
+  <div><div class="mono tag">01 / APPLICATIONS</div><h2 data-en="AI Apps">AI 应用</h2></div>
+  <a href="https://github.com/Yyyy614?tab=repositories" rel="noopener" target="_blank"><span data-en="All repositories">全部仓库</span><svg class="ic"><use href="#out"/></svg></a>
+ </div>
+ <div id="catalog" class="duo"></div>
+</section>
+<section class="section" id="design">
+ <div class="section-head">
+  <div><div class="mono tag">02 / VISUAL WORK</div><h2 data-en="AI Design">AI 设计</h2></div>
+  <div class="filters"><button aria-pressed="true" data-en="All">全部</button><button aria-pressed="false" data-en="Motion">动态作品</button><button aria-pressed="false" data-en="Stills">概念视觉</button></div>
+ </div>
+ <button class="feature film" data-tidal>
+  <video src="../assets/tidal-loop.mp4" muted playsinline loop preload="none" poster="../assets/tidal.jpg" aria-hidden="true"></video>
+  <span class="feature-copy"><span class="tag mono">ORIGINAL FILM</span><span class="tidal">TIDAL</span>
+  <span class="line" data-en="A journey from the deep sea to a ring of fire.">潮汐 · 从深海出发，穿过日蚀的火环。</span>
+  <span class="watch"><i><svg class="ic"><use href="#play"/></svg></i><span data-en="Watch film">观看短片</span><small class="mono">00:28</small></span></span>
+ </button>
+ <div id="motion" class="duo">
+  <a href="../signal/index.html" id="signal" class="piece">
+   <div class="cover"><img src="../signal/cover.webp" loading="lazy" alt=""><div class="cover-type">SIGNAL <i>/</i> 614</div><span class="badgemono mono"><i></i> LIVE</span><span class="circle"><svg class="ic"><use href="#out"/></svg></span></div>
+   <div class="meta"><h3 data-en="Particle Sea">粒子海</h3><span data-en="Interactive sound & light">交互声光实验</span></div>
+  </a>
+  <article>
+   <button class="piece film">
+    <div class="cover reel-clip"><video preload="none" muted loop playsinline poster="../assets/poster.jpg" aria-hidden="true" src="../assets/trailer.mp4"></video><div class="cover-type">RED SHIFT</div><span class="badgemono mono">00:40</span><span class="circle"><svg class="ic"><use href="#play"/></svg></span></div>
+   </button>
+   <div class="meta"><h3 data-en="Red Shift">赤移</h3><a class="legacy" target="_blank" rel="noopener" href="https://yyyy614.github.io/red-shift/"><span data-en="Open project">进入独立作品站</span><svg class="ic"><use href="#out"/></svg></a></div>
+  </article>
+ </div>
+ <div id="gallery"></div>
+</section>
+<section class="section" id="about">
+ <div class="bio">
+  <div class="mono tag">03 / ABOUT ME</div>
+  <h2 data-en="Hi, I’m Yyyy614.">你好，我是 Yyyy614。</h2>
+  <p data-en="I build tools for people who work with AI. My other studio is the browser, where I turn a line of code into a wave you can touch, or a sound you can see.">我喜欢研究人和智能体如何一起工作，也喜欢把浏览器当成一间影棚。在这里，一行代码可以变成指尖的海浪，一段声音也可以有自己的形状。</p>
+  <a href="https://github.com/Yyyy614" class="pill" target="_blank" rel="me noopener"><svg class="ic"><use href="#git"/></svg> GitHub <svg class="ic"><use href="#out"/></svg></a>
+ </div>
+ <div class="signature"><canvas id="signature" aria-hidden="true"></canvas></div>
+</section>
+</main>
+<footer><span class="mono">© 2026 Yyyy614</span><a target="_blank" rel="noopener" href="https://github.com/Yyyy614/yyyy614.github.io"><span data-en="Site source">本站源码</span><svg class="ic"><use href="#out"/></svg></a><a href="#home"><span data-en="Back to top">回到顶部</span><svg class="ic"><use href="#down"/></svg></a></footer>
+<dialog id="overlay" aria-labelledby="dialog-title">
+ <button class="close circle" aria-label="关闭" data-label="Close"><svg class="ic"><use href="#cross"/></svg></button>
+ <div class="contents"></div>
+</dialog>
+<img id="tidal-strip" src="../assets/tidal-strip.jpg" alt="" hidden>
+<img id="film-strip" src="../assets/strip.jpg" alt="" hidden>
+<script src="projects.js"></script>
+<script src="audio.js"></script>
+<script src="cinema.js"></script>
+<script src="signature.js"></script>
+<script src="sky.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

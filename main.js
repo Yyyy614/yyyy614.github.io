@@ -1,171 +1,160 @@
 (() => {
 'use strict';
-const $ = (s,el=document) => el.querySelector(s);
-const all = (s,el=document) => [...el.querySelectorAll(s)];
-const {apps,art} = window.projects;
-const slides = art.slice(0,3);
-const hero=$('#home'), header=$('#header'), menu=$('#menu'), lang=$('#language'), sound=$('#sound');
-const dlg=$('#overlay'), inside=$('.contents'), close=$('.close');
-const motion=matchMedia('(prefers-reduced-motion:reduce)');
-let en=new URLSearchParams(location.search).get('lang')==='en',scene=0,unmuted=false,filter=0,film,artIndex=0;
-if(!location.search){try{en=sessionStorage.getItem('614.lang')==='en'}catch{}}
-const t=(a,b)=>en?b:a;
-const tr=v=>Array.isArray(v)?v[+en]||v[0]:v;
-const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-const icon=id=>'<svg class="ic" aria-hidden="true"><use href="#'+id+'"/></svg>';
-const num=n=>String(n).padStart(2,'0');
+const $=(s,el=document)=>el.querySelector(s),all=(s,el=document)=>Array.from(el.querySelectorAll(s));
+const {cases:apps,boards,edition}=window;
+const dialog=$('#overlay'),slot=$('.contents'),bar=$('#bar'),menu=$('#ham');
+const sound=$('#sound'),lang=$('#lang'),list=$('#list'),project=$('#project'),gallery=$('#design-stage');
+const icons=id=>'<svg class="ic" aria-hidden="true"><use href="#'+id+'"/></svg>';
+const num=i=>String(i+1).padStart(2,'0');
+const button=(name,cls,icon)=>'<button aria-label="'+name+'" class="'+cls+'">'+icons(icon)+'</button>';
+const l=(cn,eng)=>en?eng:cn;
+const text=a=>Array.isArray(a)?a[+en]:a;
+const tracks=['muse','panther','iris'];
+let teardown;
+let en=false,voice=false,focus=0,category=0,tab=0,board=0,frame=0,film=null;
+const reduced=matchMedia('(prefers-reduced-motion:reduce)');
+try{en=sessionStorage.getItem('614.lang')==='en'}catch{}
+const language=new URL(location.href).searchParams.get('lang');if(language)en=language==='en';
 const staticText=all('[data-en]').map(el=>[el,el.textContent,el.dataset.en]);
-const staticLabels=all('[data-label]').map(el=>[el,el.getAttribute('aria-label'),el.dataset.label]);
+const getProject=()=>apps.findIndex(p=>location.hash==='#work-'+p.id);
+if(getProject()>=0)focus=getProject();
+const scrollToEl=el=>el.scrollIntoView({behavior:reduced.matches?'instant':'smooth',block:'start'});
+function showNav(on){
+ menu.setAttribute('aria-expanded',String(on));bar.classList.toggle('open',on);
+}
+menu.onclick=()=>showNav(!bar.classList.contains('open'));
+document.addEventListener('click',e=>{if(!menu.contains(e.target))showNav(false)});
+function progress(){
+ bar.classList.toggle('pinned',scrollY>25);
+ const on=all('main>section').filter(el=>el.getBoundingClientRect().top<innerHeight*.37).at(-1);
+ const atEnd=innerHeight+scrollY>=document.documentElement.scrollHeight-3;
+ for(const a of all('#nav a')){
+  if(a.hash==='#'+(atEnd?'about':on?.id))a.setAttribute('aria-current','page');
+  else a.removeAttribute('aria-current');
+ }
+}
+addEventListener('scroll',progress,{passive:true});
+addEventListener('resize',()=>{showNav(false);progress()});
+function audio(){
+ sound.ariaLabel=sound.title=voice?l('关闭声音','Mute sound'):l('开启声音','Enable sound');
+ sound.setAttribute('aria-pressed',String(voice));
+ window.score.set(voice&&!film&&!document.hidden,edition.scene());
+}
+sound.onclick=()=>{voice=!voice;audio()};
+window.addEventListener('pagehide',()=>score.set(false,edition.scene()));
+window.addEventListener('pageshow',audio);
+document.addEventListener('visibilitychange',audio);
 function translate(){
- document.documentElement.lang=t('zh-CN','en');
- document.title='Yyyy614 — '+t('AI 应用与视觉设计','AI Developer & Visual Designer');
- lang.ariaLabel=t('Switch to English','切换到中文');
- for(const [el,cn,eng] of staticText)el.textContent=t(cn,eng);
- for(const [el,cn,eng] of staticLabels){el.ariaLabel=t(cn,eng);if(el.tagName==='BUTTON')el.title=el.ariaLabel}
- $('#signal').href='signal/index.html'+t('','?lang=en');
- $('.reel-clip').parentNode.ariaLabel=t('播放短片《赤移》','Play Red Shift');
- if(window.localEdition)$('.legacy').href='red-shift/index.html';
- updateSound();render();show(scene);
+ document.documentElement.lang=l('zh-CN','en');
+ document.title='Yyyy614 — '+l('AI 应用开发与视觉设计','AI Builder & Visual Designer');
+ for(const [el,zh,eng] of staticText)el.textContent=l(zh,eng);
+ lang.ariaLabel=l('Switch to English','切换到中文');
+ $('#nav').ariaLabel=l('导航','Navigation');menu.ariaLabel=l('菜单','Menu');
+ $('.back').ariaLabel=l('上一张','Previous cover');$('.forward').ariaLabel=l('下一张','Next cover');
+ $('.close').ariaLabel=l('关闭','Close');
+ $('#ribbon').ariaLabel=l('项目速览','Project shortcuts');
+ $('#apps .switch').ariaLabel=l('应用分类','Filter projects');
+ $('#sea').href='tidal/index.html'+l('','?lang=en');
+ if(location.protocol==='file:'&&window.localEdition)$('.red').href='red-shift/index.html';
+ audio();ribbon();index();design();progress();
 }
 lang.onclick=()=>{
- en=!en;try{sessionStorage.setItem('614.lang',en?'en':'zh');const u=new URL(location.href);u.searchParams.set('lang',en?'en':'zh');history.replaceState(null,'',u)}catch{}
+ en=!en;
+ try{sessionStorage.setItem('614.lang',en?'en':'zh');const u=new URL(location.href);u.searchParams.set('lang',en?'en':'zh');history.replaceState(null,'',u)}catch{}
  translate();
 };
-function render(){
- $('#catalog').innerHTML=apps.map((item,i)=>
-  '<button class="piece" data-app="'+i+'"><div class="cover"><img src="'+esc(item.image)+'" alt="" loading="lazy"><span class="badgemono mono">'+esc(item.stack[0])+'</span><span class="circle">'+icon('out')+'</span></div><div class="meta"><h3>'+esc(tr(item.title))+'</h3><span>'+esc(tr(item.kind))+'</span></div></button>').join('');
- $('.panels').innerHTML=slides.map(({id,name},i)=>'<button title="'+esc(tr(name))+'" data-scene="'+i+'" aria-label="'+esc(tr(name))+'"><img src="assets/'+id+'-sm.webp" alt=""></button>').join('');
- $('#gallery').innerHTML=art.map(({id,name},i)=>'<button class="piece" data-art="'+i+'"><div class="cover"><img src="assets/'+id+'.webp" alt="" loading="lazy"><span class="circle">'+icon('expand')+'</span></div><div class="meta"><h3>'+esc(tr(name))+'</h3><span class="mono">'+num(i+1)+'</span></div></button>').join('');
- all('[data-app]').forEach(b=>b.onclick=()=>study(apps[b.dataset.app]));
- all('[data-art]').forEach(b=>b.onclick=()=>artwork(+b.dataset.art));
- all('[data-scene]').forEach(b=>b.onclick=()=>show(+b.dataset.scene));
+function ribbon(){
+ const items=apps.map((a,i)=>'<button data-go="'+i+'">'+icons('burst')+'<small>'+num(i)+'</small>'+text(a.title)+'</button>').join('');
+ $('#ribbon>div').innerHTML='<div class="repeats">'+items+'</div><div class="repeats" aria-hidden="true">'+items.replaceAll('<button','<button tabindex="-1"')+'</div>';
 }
-function show(n){
- scene=(n+slides.length)%slides.length;
- all('.plane img').forEach((img,i)=>img.classList.toggle('here',i===scene));
- all('[data-scene]').forEach((button,i)=>button.setAttribute('aria-pressed',String(i===scene)));
- $('.num b').textContent=num(scene+1);hero.style.setProperty('--slide',scene*100+'%');
- hero.dataset.world=slides[scene].id;
- window.score?.scene(scene);window.atmosphere?.scene(scene);
-}
-$('.prev').onclick=()=>show(scene-1);
-$('.next').onclick=()=>show(scene+1);
-$('.focus').onclick=()=>artwork(scene);
-function updateSound(){
- sound.setAttribute('aria-pressed',String(unmuted));
- sound.title=sound.ariaLabel=unmuted?t('关闭声音','Mute sound'):t('开启声音','Enable sound');
- window.score?.set(unmuted&&!document.hidden&&!film,dlg.open&&dlg.classList.contains('viewer')?artIndex%3:scene);
-}
-sound.onclick=()=>{unmuted=!unmuted;updateSound()};
-document.addEventListener('visibilitychange',updateSound);
-window.addEventListener('pagehide',()=>window.score?.set(false,scene));
-window.addEventListener('pageshow',updateSound);
-function mobileNav(open){
- header.classList.toggle('open',open);menu.setAttribute('aria-expanded',String(open));
-}
-menu.onclick=()=>mobileNav(!header.classList.contains('open'));
-document.addEventListener('click',e=>{if(!menu.contains(e.target))mobileNav(false)});
-function progress(){
- header.classList.toggle('raised',scrollY>25);
- const current=all('main>section').filter(s=>s.getBoundingClientRect().top<=innerHeight*.34).at(-1);
- const last=innerHeight+scrollY>document.documentElement.scrollHeight-4;
- all('#nav a').forEach(a=>{if(a.hash==='#'+(last?'about':current?.id))a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
-}
-addEventListener('scroll',progress,{passive:true});addEventListener('resize',()=>{mobileNav(false);progress()});
-const sky=$('.sky');
-let px=0,py=0,x=0,y=0,raf=0;
-function glide(){
- x+=(px-x)*.085;y+=(py-y)*.085;
- sky.style.setProperty('--mx',x+'px');sky.style.setProperty('--my',y+'px');
- raf=Math.abs(px-x)+Math.abs(py-y)>.04?requestAnimationFrame(glide):0;
-}
-hero.addEventListener('pointermove',e=>{
- if(e.pointerType!=='mouse'||motion.matches||innerWidth<800||matchMedia('(max-aspect-ratio:9/10)').matches)return;
- px=(.5-e.clientX/innerWidth)*20;py=(.5-e.clientY/innerHeight)*14;if(!raf)glide();
-});
-hero.addEventListener('pointerleave',()=>{px=py=0;if(!raf)glide()});
-hero.addEventListener('pointerdown',e=>{
- if(e.target.closest('button,a')||e.button!==0)return;
- const r=hero.getBoundingClientRect(),u=e.clientX/r.width,v=(e.clientY-r.top)/r.height;
- window.atmosphere?.burst(u,v);window.score?.accent(u,v);
-});
-function swipe(el,fn){
- let start;
- el.addEventListener('touchstart',e=>{
-  start=e.touches.length===1&&!e.target.closest('a,button')?e.touches[0]:null;
- },{passive:true});
- el.addEventListener('touchend',e=>{
-  if(!start)return;
-  const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY;
-  if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.6)fn(dx>0?-1:1);
-  start=null;
- },{passive:true});
-}
-swipe(hero,dir=>show(scene+dir));
-swipe(inside,dir=>{if(dlg.classList.contains('viewer'))artwork(artIndex+dir)});
-all('.filters button').forEach((b,i)=>b.onclick=()=>{
- filter=i;
- all('.filters button').forEach((btn,j)=>btn.setAttribute('aria-pressed',String(j===filter)));
- $('.feature').hidden=$('#motion').hidden=i===2;$('#gallery').hidden=i===1;progress();
-});
-function open(mode){
- dlg.className=mode;
- document.documentElement.classList.add('modal');
- dlg.showModal();dlg.scrollTop=0;close.focus({preventScroll:true});
-}
-close.onclick=()=>dlg.close();
-dlg.addEventListener('click',e=>{if(e.target===dlg||e.target===inside)dlg.close()});
-dlg.addEventListener('close',()=>{
- film?.stop();film=null;inside.replaceChildren();dlg.className='';
- document.documentElement.classList.remove('modal');updateSound();
-});
-function study(item){
- const demo=item.steps?.length?'<div class="demo"><div class="demo-title"><h3>'+esc(tr(item.demo))+'</h3><span>'+t('示例','Sample')+'</span></div><div class="steps">'+item.steps.map(([label],i)=>'<button><span class="mono">'+num(i+1)+'</span>'+esc(tr(label))+'</button>').join('')+'</div><p aria-live="polite"></p></div>':'';
- inside.innerHTML='<article class="case"><img class="case-image" src="'+esc(item.image)+'" alt=""><div class="case-info"><span class="mono tag">'+esc(item.stack.join(' / '))+'</span><h2 id="dialog-title">'+esc(tr(item.title))+'</h2><p>'+esc(tr(item.story))+'</p>'+demo+'<a class="pill" target="_blank" rel="noopener" href="'+esc(item.url)+'">'+icon('git')+t('查看项目','View project')+icon('out')+'</a></div></article>';
- const steps=all('.steps button',inside);
- steps.forEach((step,i)=>step.onclick=()=>{
-   steps.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
-   $('.demo p',inside).textContent=tr(item.steps[i][1]);
+$('#ribbon').onclick=e=>{
+ const a=e.target.closest('[data-go]');if(!a)return;
+ category=0;focus=+a.dataset.go;index();scrollToEl($('#apps'));
+};
+function index(){
+ all('#apps .switch button').forEach((b,i)=>{
+  b.setAttribute('aria-pressed',String(i===category));
+  b.onclick=()=>{category=i;focus=apps.findIndex(a=>!i||a.cat===i);index()};
  });
- steps[0]?.click();open('study');
+ list.innerHTML=apps.map((a,i)=>(!category||a.cat===category)?'<button data-key="'+i+'"><span class="micro">'+num(i)+'</span><span class="item-label">'+text(a.title)+'</span>'+icons('arrow')+'</button>':'').join('');
+ for(const b of all('[data-key]'))b.onclick=()=>{focus=+b.dataset.key;selectProject();if($('#apps').getBoundingClientRect().top<-160)scrollToEl($('#apps'))};
+ selectProject();
 }
-function artwork(index){
- artIndex=(index+art.length)%art.length;
- const {id,name,note}=art[artIndex];
- if(!dlg.open){
-  inside.innerHTML='<div class="art-stage"><img draggable="false" alt=""><div class="caption"><div><div class="mono tag"></div><h2 id="dialog-title"></h2><p></p></div><div class="pager"><button class="prev circle" aria-label="'+t('上一幅','Previous')+'">'+icon('arrow')+'</button><button class="next circle" aria-label="'+t('下一幅','Next')+'">'+icon('arrow')+'</button></div></div><button class="zoom circle"></button></div>';
-  $('.prev',inside).onclick=()=>artwork(artIndex-1);
-  $('.next',inside).onclick=()=>artwork(artIndex+1);
-  const stage=$('.art-stage'),im=$('img',stage),zoom=$('.zoom');
-  zoom.onclick=im.onclick=()=>{stage.classList.toggle('enlarged');zoomLabel()};
-  stage.onpointermove=e=>{
-   if(stage.classList.contains('enlarged'))im.style.objectPosition=(e.clientX/innerWidth*100)+'% '+(e.clientY/innerHeight*100)+'%';
-  };
-  open('viewer');
+function selectProject(){
+ teardown?.();teardown=null;
+ const a=apps[focus];
+ for(const b of all('[data-key]')){
+  const selected=+b.dataset.key===focus;b.setAttribute('aria-pressed',String(selected));
+  if(selected&&list.scrollWidth>list.clientWidth)list.scrollLeft=b.offsetLeft-list.offsetLeft-14;
  }
- const img=$('img',inside);img.src='assets/'+id+'.webp';img.alt=tr(name);img.style.objectPosition='68% 50%';
- $('.art-stage').classList.remove('enlarged');zoomLabel();
- $('.tag',inside).textContent=num(artIndex+1)+' / '+num(art.length)+'   —   '+id.toUpperCase();
- $('#dialog-title').textContent=tr(name);$('.caption p').textContent=tr(note);
- if(!motion.matches)img.animate([{opacity:.12,transform:'scale(1.035)'},{opacity:1,transform:'none'}],{duration:650,easing:'ease-out'});
- window.score?.scene(artIndex%3);
+ project.innerHTML='<div class="caseTitle"><h3>'+text(a.title)+'</h3><span>'+text(a.type)+'</span></div><p class="story">'+text(a.story)+'</p><details class="notes"><summary>'+l('项目手记','Project notes')+icons('plus')+'</summary><p>'+text(a.detail)+'</p><div class="micro">'+a.stack+'</div></details>'+
+ (a.public?'<a class="codeurl" href="https://github.com/Yyyy614/'+a.public+'" target="_blank" rel="noopener">GitHub '+icons('north')+'</a>':'')+
+ '<div class="demo-top"><span><i></i>'+l('交互演示 · 模拟数据','Demo · Sample data')+'</span><b>'+text(a.hint)+'</b></div><div id="demo"></div>';
+ if(a.tool==='digest')digest($('#demo'));
+ else teardown=window[a.tool+'Demo']($('#demo'),a.id,en);
+ if(!reduced.matches)project.animate([{opacity:.4,transform:'translateY(9px)'},{opacity:1,transform:'none'}],{duration:350,easing:'ease-out'});
 }
-function zoomLabel(){
- const enlarged=$('.art-stage').classList.contains('enlarged'),button=$('.zoom');
- button.ariaLabel=button.title=enlarged?t('完整画面','Fit image'):t('铺满画面','Fill screen');
- button.innerHTML=enlarged?'−':'+';
+function digest(host){
+ const feeds=[
+ ['arXiv','YoCausal',l('视频模型能分清原因与结果吗？','Can a video model infer causation?'),l('把同一段影像分别正放和倒放，区分识别时间顺序与解释因果关系这两种能力。','Compare forward and reversed clips to distinguish temporal order from causal reasoning.')],
+ ['GitHub','Tongzhou',l('工作交接时，怎样保留证据？','How do agents hand over evidence?'),l('把工作编号、执行回执和审批意见一起保存，接手者可以追溯上一轮的结论。','A work ID ties receipts to decisions so the next person can retrace the previous step.')],
+ ['Hacker News','Local AI',l('浏览器里如何识别手写数字？','How can a browser read digits?'),l('把一笔手写数字缩放、居中，输入小型神经网络。结果取十个分类里评分最高的一项。','Center the drawing and pass it into a small neural network. Compare ten class scores to obtain its guess.')]
+ ];
+ let merged=false,ix=0;
+ function draw(){
+  const rows=merged?[0,1,2]:[0,1,0,2,1];
+  host.innerHTML='<div class="digest"><div class="feedbar"><b>AI DAILY <small>'+rows.length+' / 5</small></b><button>'+l(merged?'重置':'合并重复项',merged?'Reset':'Merge duplicates')+'</button></div><div class="feeditems">'+rows.map((n,i)=>'<button aria-pressed="'+(ix===i)+'"><span class="micro">'+num(i)+' &nbsp; '+feeds[n][0]+'</span>'+feeds[n][2]+icons('north')+'</button>').join('')+'</div><div class="feedtext"><b>'+feeds[rows[ix]][1]+'</b><p>'+feeds[rows[ix]][3]+'</p></div></div>';
+  $('.feedbar button',host).onclick=()=>{merged=!merged;ix=0;draw()};
+  all('.feeditems button',host).forEach((b,i)=>b.onclick=()=>{ix=i;draw()});
+ }
+ draw();
 }
-all('button.film').forEach(b=>b.onclick=()=>{
- window.score?.set(false,scene);
- film=window.screenFilm(inside,en,icon,b.hasAttribute('data-tidal'));open('movie');
+function design(){
+ all('#design .switch button').forEach((b,i)=>{
+  b.setAttribute('aria-pressed',String(i===tab));
+  b.onclick=()=>{tab=i;design()};
+ });
+ if(tab===0){
+  const a=boards[board];
+  gallery.innerHTML='<div class="book"><div class="plate"><button id="enlarge" aria-label="'+l('放大原图','Expand board')+'"><img src="media/'+a.frames[frame]+'.webp" alt="'+text(a.name)+'"><span class="disc">'+icons('expand')+'</span></button><div class="platebar"><div class="layers">'+a.frames.map((id,i)=>'<button aria-pressed="'+(i===frame)+'">'+(a.frames.length>1?l(i?'人物设定':'分镜设计',i?'Characters':'Storyboards'):text(a.type))+'</button>').join('')+'</div><span class="micro">'+num(board)+' / '+num(boards.length-1)+'</span></div><p>'+text(a.note)+'</p></div><div class="toc">'+boards.map((b,i)=>'<button aria-pressed="'+(i===board)+'"><span class="micro">'+num(i)+'</span><span>'+text(b.name)+'</span>'+icons('arrow')+'</button>').join('')+'</div></div>';
+  all('.toc button').forEach((b,i)=>b.onclick=()=>{board=i;frame=0;design()});
+  all('.layers button').forEach((b,i)=>b.onclick=()=>{if(i!==frame){frame=i;design()}});
+  $('#enlarge').onclick=()=>viewer(a.frames[frame],text(a.name));
+  const toc=$('.toc');if(toc.scrollWidth>toc.clientWidth)toc.scrollLeft=$('.toc [aria-pressed=true]').offsetLeft-toc.offsetLeft-10;
+ }else if(tab===1){
+  gallery.innerHTML='<div class="films">'+[['tidal','TIDAL',l('潮汐','Tidal'),'00:28'],['poster','RED SHIFT',l('赤移','Red Shift'),'00:40']].map(([id,title,subtitle,dur])=>'<button class="poster" data-film="'+id+'"><img loading="lazy" src="assets/'+id+'.jpg" alt=""><span class="disc">'+icons('play')+'</span><b>'+title+'</b><small class="micro">'+subtitle+' / '+dur+'</small></button>').join('')+'<a class="poster" href="signal/index.html'+l('','?lang=en')+'"><img src="signal/cover.webp" alt=""><span class="disc">'+icons('north')+'</span><b>SIGNAL / 614</b><small class="micro">'+l('粒子海','Particle Sea')+' / WEBGL</small></a></div>';
+ }else{
+  gallery.innerHTML='<div class="prints">'+tracks.map((id,i)=>'<button><span><img src="media/'+id+'.webp" alt=""></span><b>'+l(['风镜','夜行','液态花'][i],['Velocity','Nocturnal','Liquid Lily'][i])+'</b><i class="micro">0'+(i+1)+' / 03</i>'+icons('north')+'</button>').join('')+'</div>';
+  all('.prints button').forEach((b,i)=>b.onclick=()=>{edition.change(i);scrollToEl($('#home'))});
+ }
+}
+function open(id,label){
+ dialog.className=id;dialog.ariaLabel=label;dialog.showModal();document.documentElement.classList.add('lock');$('.close').focus({preventScroll:true});
+}
+function viewer(id,label){
+ slot.innerHTML='<div class="sheet"><img src="media/'+id+'.webp" alt="'+label+'" draggable="false"></div><button class="zoom disc" aria-label="'+l('切换缩放','Zoom')+'">+</button>';
+ const img=$('.sheet img'),sheet=$('.sheet'),btn=$('.zoom');let zoom=false,drag=null;
+ function toggle(x=.5,y=.5){
+  zoom=!zoom;sheet.classList.toggle('large',zoom);btn.textContent=zoom?'−':'+';
+  sheet.scrollLeft=x*img.clientWidth-sheet.clientWidth/2;sheet.scrollTop=y*img.clientHeight-sheet.clientHeight/2;
+ }
+ btn.onclick=()=>toggle();
+ img.onpointerdown=e=>{drag=[e.clientX,e.clientY,sheet.scrollLeft,sheet.scrollTop];img.setPointerCapture(e.pointerId)};
+ img.onpointermove=e=>{if(drag&&zoom&&e.pointerType==='mouse'){sheet.scrollLeft=drag[2]+drag[0]-e.clientX;sheet.scrollTop=drag[3]+drag[1]-e.clientY}};
+ img.onpointerup=e=>{if(drag&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<5){const r=img.getBoundingClientRect();toggle((e.clientX-r.x)/r.width,(e.clientY-r.y)/r.height)}drag=null};
+ img.onpointercancel=()=>{drag=null};open('lightbox',label);
+}
+document.addEventListener('click',e=>{
+ const button=e.target.closest('[data-film]');if(!button)return;
+ const first=button.dataset.film;score.set(false,edition.scene());
+ film=window.screenFilm(slot,en,icons,first);open('movie',first==='reel'?'Showreel':first==='tidal'?'TIDAL':'RED SHIFT');
 });
-document.addEventListener('keydown',e=>{
- if(e.key==='Escape')mobileNav(false);
- if(film){film.keys(e);return}
- if(e.ctrlKey||e.metaKey||e.altKey||!['ArrowLeft','ArrowRight'].includes(e.key))return;
- const dir=e.key==='ArrowLeft'?-1:1;
- if(dlg.open){if(dlg.classList.contains('viewer'))artwork(artIndex+dir);return}
- if(scrollY<hero.clientHeight*.55)show(scene+dir);
+$('.close').onclick=()=>dialog.close();
+dialog.addEventListener('close',()=>{
+ film?.stop();film=null;slot.replaceChildren();dialog.className='';
+ document.documentElement.classList.remove('lock');audio();
 });
-translate();progress();
+document.addEventListener('keydown',e=>{if(e.key==='Escape')showNav(false);film?.keys(e)});
+translate();
+if(getProject()>=0)scrollToEl($('#apps'));
 })();

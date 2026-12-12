@@ -31,21 +31,22 @@ function mini(teaser){
  motion.addEventListener('change',sync);
 }
 document.querySelectorAll('.reel-clip video,.feature video').forEach(mini);
-window.screenFilm=(body,en,icon,tidal=false)=>{
- const duration=tidal?28:40;
+window.screenFilm=(body,en,icon,kind)=>{
+ const reel=kind==='reel',tidal=kind==='tidal';
+ const duration=reel?24:tidal?28:40;
  const t=(zh,eng)=>en?eng:zh;
  const time=x=>Math.floor(x/60)+':'+('0'+Math.floor(x%60)).slice(-2);
- const seq=tidal?[[0,'潮汐','Tidal'],[4,'深潜','Dive'],[8,'鲸游','Whale'],[14,'日冕','Corona'],[18,'日蚀','Eclipse'],[22,'星图','Stars'],[26,'落款','Credits']]:[[0,'赤移','Red Shift'],[6,'信号','Signal'],[12,'应用','Apps'],[18,'设计','Design'],[24,'流体','Liquid'],[28,'穿越','Transit'],[36,'落款','Credits']];
- const lbl=tidal?t('潮汐','Tidal'):t('赤移','Red Shift');
- const details=tidal?t(['海面之下，还有一片星空。','游入幽蓝的深海。','星尘勾勒出座头鲸的轮廓。','冷光渐远，炽热的弧线初现。','最后一束光从边缘溢出。','星点聚成三个数字。','Yyyy614 的光影实验。'],['A second sky below the waves.','A descent into the blue.','Stardust traces a humpback whale.','A burning arc appears.','Light spills across the rim.','The stars form three numbers.','A film by Yyyy614.']):t(['一束光，沿金属的刻纹苏醒。','悬浮的圆环在山谷上空展开。','数字、声音和颜色，三组交互实验。','从冰蓝玻璃，到橙色树脂与陶瓷。','镜面从一条曲线折叠成形。','循着光的方向，穿过引力边界。','影像、代码与声音。'],['A glint of light finds its way along machined metal.','A ring hangs in the light above the valley.','Three experiments with digits, sound and color.','A passage through an imagined gallery.','A mirror folds around a single curve.','Into the light, beyond gravity.','Image, code and sound.']);
- const colors=tidal?['#1368ad','#043879','#4176af','#ea4c10','#f67700','#3493dc','#374e64']:['#92381c','#c76640','#f6541c','#345bce','#e3a690','#e76612','#525252'];
+ const seq=reel?[[0,'开场','Opening'],[2,'销售','Sales'],[6,'协作','Teams'],[10,'审片','Studio'],[14,'分镜','Boards'],[18,'影像','Film'],[22,'落款','Credits']]:tidal?[[0,'潮汐','Tidal'],[4,'深潜','Dive'],[8,'鲸游','Whale'],[14,'日冕','Corona'],[18,'日蚀','Eclipse'],[22,'星图','Stars'],[26,'落款','Credits']]:[[0,'赤移','Red Shift'],[6,'信号','Signal'],[12,'应用','Apps'],[18,'设计','Design'],[24,'流体','Liquid'],[28,'穿越','Transit'],[36,'落款','Credits']];
+ const lbl=reel?t('作品短片','Showreel'):tidal?t('潮汐','Tidal'):t('赤移','Red Shift');
+ const details=reel?t(['开发与视觉设计。','查看客户意图，确认回复，再由人工接手。','从虚拟工位到跨部门交接。','锁定人物参考，预演五个镜头。','从故事板到拍摄机位。','《潮汐》和《赤移》短片选段。','Yyyy614 的作品选集。'],['AI development and visual design.','A suggestion, a reply and a human handoff.','From a virtual office to agent handoffs.','Character reference and a five-shot review.','Boards and camera placement.','Excerpts from Tidal and Red Shift.','Work by Yyyy614.']):tidal?t(['海面之下，还有一片星空。','游入幽蓝的深海。','星尘勾勒出座头鲸的轮廓。','冷光渐远，炽热的弧线初现。','最后一束光从边缘溢出。','星点聚成三个数字。','Yyyy614 的光影实验。'],['A second sky below the waves.','A descent into the blue.','Stardust traces a humpback whale.','A burning arc appears.','Light spills across the rim.','The stars form three numbers.','A film by Yyyy614.']):t(['一束光，沿金属的刻纹苏醒。','悬浮的圆环在山谷上空展开。','数字、声音和颜色，三组交互实验。','从冰蓝玻璃，到橙色树脂与陶瓷。','镜面从一条曲线折叠成形。','循着光的方向，穿过引力边界。','影像、代码与声音。'],['A glint of light finds its way along machined metal.','A ring hangs in the light above the valley.','Three experiments with digits, sound and color.','A passage through an imagined gallery.','A mirror folds around a single curve.','Into the light, beyond gravity.','Image, code and sound.']);
+ const colors=reel?['#99c110','#85a927','#8dc154','#405c83','#6b6e75','#126fb1','#a7cd29']:tidal?['#1368ad','#043879','#4176af','#ea4c10','#f67700','#3493dc','#374e64']:['#92381c','#c76640','#f6541c','#345bce','#e3a690','#e76612','#525252'];
  const volume='<svg viewBox="0 0 24 24" class="ic"><path d="M12 4 6 9H3v6h3l6 5z"/><path d="M16 8q3 4 0 8m3-11q5 7 0 14"/></svg>';
  const quiet='<svg viewBox="0 0 24 24" class="ic"><path d="M12 4 6 9H3v6h3l6 5z"/><path d="m16 9 6 6m-6 0 6-6"/></svg>';
  const showFull=document.fullscreenEnabled||'webkitEnterFullscreen' in HTMLVideoElement.prototype;
  const dialog=body.closest('dialog');
  body.innerHTML=`<div class="cinema">
   <video playsinline preload="auto" aria-label="${lbl}"></video>
-  <div class="cinema-title"><span class="film-sun"></span><h2 id="dialog-title">${lbl}</h2><span class="mono">${t(tidal?'TIDAL · ':'RED SHIFT · ','')}${window.portfolioProfile.name} / ${window.portfolioProfile.year}</span></div>
+  <div class="cinema-title"><span class="film-sun"></span><h2 id="dialog-title">${lbl}</h2><span class="mono">${reel?'':t(tidal?'TIDAL · ':'RED SHIFT · ','')}${window.portfolioProfile.name} / ${window.portfolioProfile.year}</span></div>
   <div class="frame-note"><b></b><span></span></div>
   <div class="cinema-ui">
     <div class="chapters"></div>
@@ -92,7 +93,7 @@ window.screenFilm=(body,en,icon,tidal=false)=>{
   el.textContent=t(cn,eng);el.ariaLabel=t(cn,eng);el.title=time(at)+'  '+t(cn,eng);
   const thumb=document.createElement('span');
   thumb.className='film-thumb';thumb.setAttribute('aria-hidden','true');thumb.style.setProperty('--x',-((i+.5)/7*100)+'%');
-  const strip=document.createElement('img');strip.alt='';strip.src=document.getElementById(tidal?'tidal-strip':'film-strip').src;
+  const strip=document.createElement('img');strip.alt='';strip.src=document.getElementById(reel?'reel-strip':tidal?'tidal-strip':'film-strip').src;
   thumb.append(strip);el.prepend(thumb);
   el.onclick=()=>{seek(at);tick(false);play()};
   $('.chapters').append(el);return el;
@@ -145,7 +146,7 @@ window.screenFilm=(body,en,icon,tidal=false)=>{
  player.onpointermove=player.onfocusin=visible;
  const hide=()=>{if(document.hidden)v.pause()};
  document.addEventListener('visibilitychange',hide);
- v.src=tidal?'assets/tidal.mp4':movieUrl();state();play();
+ v.src=reel?'assets/reel.mp4':tidal?'assets/tidal.mp4':movieUrl();state();play();
  return {
    keys(e){
      visible();
