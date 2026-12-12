@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#030812">
+<title>SIGNAL / 614 — Yyyy614</title>
+<link rel="stylesheet" href="signal.css">
+</head>
+<body>
+<main>
+  <canvas id="sea" tabindex="0" aria-label="拖动或用方向键改变视角" data-alt="Drag or use arrow keys to change view"></canvas>
+  <header>
+    <a href="../index.html" class="brand">Yyyy614</a>
+    <nav>
+      <button id="motion" aria-label="暂停动画" title="暂停动画">
+        <svg viewBox="0 0 24 24"><path class="off" stroke-width="3" d="M8 5v14m8-14v14"/><path class="on" fill="currentColor" stroke="none" d="M6 4v16l14-8Z"/></svg>
+      </button>
+      <button id="capture" aria-label="保存静帧" title="保存静帧" data-alt="Save frame">
+        <svg viewBox="0 0 24 24"><path d="M2 7h6l1-3h6l1 3h6v13H2z"/><circle cx="12" cy="13" r="4"/></svg>
+      </button>
+      <button id="audio" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 10v4M7 6v12m5-15v18M17 7v10m4-7v4"/></svg><span data-en="Sound on">开启声音</span></button>
+    </nav>
+  </header>
+  <div class="title">
+    <h1>SIGNAL <i>/</i> 614</h1>
+    <div class="series" data-en="Particle wave synthesizer">粒子波合成器</div>
+  </div>
+  <div class="deck">
+    <div id="dials"></div>
+    <p class="hint" data-en="Drag the waves to change view">拖动波面改变视角</p>
+  </div>
+  <span id="status" role="status"></span>
+</main>
+<script src="signal.js"></script>
+</body>
+</html>
